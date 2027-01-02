@@ -55,7 +55,7 @@ bar.addEventListener('keydown',e=>{const k={ArrowLeft:-4,ArrowUp:-4,ArrowRight:4
 </script>
 <script>
 /* On a phone the page is far too narrow to use, so say what it is and show it moving instead. Not in the Android app, claude.ai or a frame */
-if(Math.min(screen.width,screen.height)<600&&parent===self&&!window.Capacitor&&!window.claude&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&(()=>{try{return !sessionStorage.getItem('kh-phone-ok')}catch(e){return true}})()){
+if(Math.min(screen.width,screen.height)<600&&parent===self&&!window.Capacitor&&!window.claude&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)){
   const ko=/^ko/i.test(navigator.language),E=(t,x,s)=>{const e=document.createElement(t);if(x)e.textContent=x;if(s)e.style.cssText=s;return e},btn='font:inherit;font-weight:600;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid #8888;background:none;color:inherit;width:100%;margin-top:10px';
   const w=E('div','','position:fixed;inset:0;z-index:2147483000;overflow:auto;background:light-dark(#fff,#1c1c1b);color:light-dark(#1b1a18,#ece9e4);color-scheme:light dark;font:17px/1.6 system-ui,sans-serif;padding:28px 20px 40px;box-sizing:border-box;word-break:keep-all;text-align:left');w.id='phone';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','First Author');
   w.append(E('h1','First Author','font-size:26px;line-height:1.3;margin:0 0 8px'),E('p',ko?'논문 노트를 여러 주제에 링크로 잇고, PDF와 나란히 보는 논문 읽기 화면입니다.':'A screen for reading papers: link paper notes across topics, with the PDF beside them.','margin:0 0 16px'),E('p',ko?'가로로 넓은 PC 모니터(16:9)에 맞춰 만들었습니다. 휴대폰에서는 아래 영상으로 둘러보시고, 주소를 내 메일로 보내 두었다가 PC에서 열어 보세요.':'It is made for a wide computer screen (16:9). On a phone, have a look at the demo below, and mail yourself the link to open on a computer.','margin:0 0 16px;font-weight:600'));
@@ -65,8 +65,8 @@ if(Math.min(screen.width,screen.height)<600&&parent===self&&!window.Capacitor&&!
   m.addEventListener('click',()=>{try{if(location.origin==='https://khkhh123.github.io'&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'&&localStorage.getItem('kh-count-off')!=='1')navigator.sendBeacon('https://kh-notion.wkdrlarudgh3.workers.dev/count',JSON.stringify({app:'tree',c:{mail:1}}))}catch(e){}});
   w.append(m,E('p',ko?'메일 앱이 열리면 받는 사람에 내 주소를 넣고 보내세요.':'Your mail app opens. Put in your own address and send.','margin:0 0 18px;font-size:15px;opacity:.75'));
   for(const u of ko?['https://khkhh123.github.io/first-author-note/docs/intro_ko.gif']:['https://khkhh123.github.io/first-author-note/docs/intro_en.gif']){const i=E('img','','display:block;width:100%;height:auto;border:1px solid #8885;border-radius:6px;margin-bottom:12px');i.src=u;i.alt='';w.append(i)}
-  const c=E('button',ko?'주소 복사':'Copy the link',btn),g=E('button',ko?'그래도 휴대폰에서 열기':'Open it here anyway',btn);c.type=g.type='button';
-  c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]);c.textContent=ko?'복사했습니다':'Copied'}catch(e){c.textContent=location.href.split(/[?#]/)[0]}};g.onclick=()=>{try{sessionStorage.setItem('kh-phone-ok','1')}catch(e){}w.remove()};
-  w.append(c,g);document.body.append(w)}
+  const c=E('button',ko?'주소 복사':'Copy the link',btn);c.type='button';
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]);c.textContent=ko?'복사했습니다':'Copied'}catch(e){c.textContent=location.href.split(/[?#]/)[0]}};
+  w.append(c);document.body.append(w)}
 </script>
 </body></html>
